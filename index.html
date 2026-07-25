@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLACK 🖤 ENTHEM | Anonymous Video Chat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>BLACK 🖤 ENTHEM</h1>
+                <p>Anonymous Video Chat Platform</p>
+            </div>
+            <div class="online-counter">
+                <i class="fas fa-users"></i>
+                <span id="onlineCount">0</span> Online
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Join Screen -->
+            <div id="joinScreen" class="screen active">
+                <div class="join-container">
+                    <div class="animated-logo">
+                        <div class="pulse-circle"></div>
+                        <div class="logo-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                    </div>
+                    <h2>Anonymous Video Chat</h2>
+                    <p>Connect with strangers around the world</p>
+                    
+                    <div class="input-group">
+                        <input type="text" id="username" placeholder="Enter your display name" maxlength="20">
+                        <button id="joinBtn" class="btn-primary">
+                            <i class="fas fa-play"></i> Start Chatting
+                        </button>
+                    </div>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>End-to-End Encrypted</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-user-secret"></i>
+                            <span>Completely Anonymous</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-random"></i>
+                            <span>Random Matching</span>
+                        </div>
+                    </div>
+                    
+                    <div class="developer-credit">
+                        <p>Developer: <span>Nitish Sharma</span></p>
+                        <p class="powered-by">Powered by BLACK 🖤 ENTHEM</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Screen -->
+            <div id="chatScreen" class="screen">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="partner-info">
+                            <i class="fas fa-user-secret"></i>
+                            <span id="partnerName">Stranger</span>
+                        </div>
+                        <div class="chat-actions">
+                            <button id="nextBtn" class="btn-secondary" title="Next Person">
+                                <i class="fas fa-forward"></i> Next
+                            </button>
+                            <button id="reportBtn" class="btn-danger" title="Report User">
+                                <i class="fas fa-flag"></i> Report
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="video-container">
+                        <div class="video-wrapper">
+                            <video id="localVideo" autoplay muted playsinline></video>
+                            <div class="video-label">You</div>
+                        </div>
+                        <div class="video-wrapper">
+                            <video id="remoteVideo" autoplay playsinline></video>
+                            <div class="video-label" id="remoteLabel">Stranger</div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-controls">
+                        <div class="text-chat">
+                            <div id="messages" class="messages"></div>
+                            <div class="message-input">
+                                <input type="text" id="messageInput" placeholder="Type your message...">
+                                <button id="sendBtn" class="btn-send">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="media-controls">
+                            <button id="toggleVideo" class="btn-control active">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button id="toggleAudio" class="btn-control active">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button id="endCall" class="btn-control btn-danger">
+                                <i class="fas fa-phone-slash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ Remember: Stay safe, don't share personal information</p>
+            <p>© 2024 BLACK 🖤 ENTHEM | Developer: Nitish Sharma</p>
+            <a href="admin.html" class="admin-link">Admin Panel</a>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <h3>Report User</h3>
+            <p>Please select a reason for reporting:</p>
+            <select id="reportReason">
+                <option value="inappropriate_content">Inappropriate Content</option>
+                <option value="harassment">Harassment</option>
+                <option value="spam">Spam</option>
+                <option value="other">Other</option>
+            </select>
+            <textarea id="reportDetails" placeholder="Additional details (optional)"></textarea>
+            <div class="modal-actions">
+                <button id="cancelReport" class="btn-secondary">Cancel</button>
+                <button id="submitReport" class="btn-danger">Submit Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
